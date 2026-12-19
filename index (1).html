@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPNEXA</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#04060c;--navy:#0a1428;--navy2:#0f1d3a;--blue:#1e6bff;--blue2:#4d8dff;--mu:#9db0d3;--ln:#1c2c52;--er:#ff5d6c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#10265a 0,transparent 60%),var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:rgba(4,6,12,.94);border-bottom:1px solid var(--ln)}
+.bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:18px;color:#fff;text-decoration:none}
+.logo b{color:var(--blue2)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{white-space:nowrap;color:var(--mu);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+nav a.on{color:#fff;background:var(--blue)}
+main{max-width:980px;margin:auto;padding:24px 16px 70px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 12px}
+h2{font-size:26px;margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 20px;max-width:62ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:linear-gradient(180deg,var(--navy2),var(--navy));border:1px solid var(--ln);border-radius:14px;padding:16px;color:#fff;text-decoration:none;display:block}
+a.card:hover{border-color:var(--blue)}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0 0 6px;color:var(--mu);font-size:14px}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+input,select,textarea{width:100%;background:#070d1c;color:#fff;border:1px solid var(--ln);border-radius:10px;padding:11px 12px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.row{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
+button.sec{background:transparent;border:1px solid var(--blue)}
+button.del{background:transparent;border:1px solid var(--er)}
+button.sm{padding:6px 12px;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:flex;gap:8px;align-items:center;background:#070d1c;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;color:#fff;font-size:14px;cursor:pointer}
+.chips input{width:auto}
+.chips label:has(input:checked){border-color:var(--blue);background:var(--navy2)}
+.note{background:#0b1d44;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 18px}
+.big{font-size:26px;font-weight:800}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--navy2);border:1px solid var(--ln);color:var(--mu);display:inline-block;margin:2px 4px 2px 0}
+.msg{white-space:pre-wrap;background:#070d1c;border:1px solid var(--ln);border-radius:10px;padding:12px;margin:8px 0;font-size:15px}
+.res{margin-top:22px;display:grid;gap:12px}
+.sp{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--blue);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#auth{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#auth[hidden]{display:none}
+footer{max-width:980px;margin:auto;padding:0 16px 40px;color:var(--mu);font-size:12px}
+.pfwrap{margin-top:22px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(30,107,255,0)}50%{box-shadow:0 0 34px rgba(30,107,255,.35)}}
+.view:not([hidden]){animation:up .35s ease both}
+#home .card,#rd .card,#rp .card,#ra .card{animation:up .45s ease both}
+#home .grid>:nth-child(2),#rd .card:nth-child(2),#rp .grid>:nth-child(2),#ra .card:nth-child(2){animation-delay:.07s}
+#home .grid>:nth-child(3),#rd .card:nth-child(3),#rp .grid>:nth-child(3),#ra .card:nth-child(3){animation-delay:.14s}
+#home .grid>:nth-child(4),#rd .card:nth-child(4),#ra .card:nth-child(4){animation-delay:.21s}
+#home .grid>:nth-child(5),#rd .card:nth-child(5){animation-delay:.28s}
+#rd .card:nth-child(6){animation-delay:.35s}
+.card{transition:transform .2s,border-color .2s,box-shadow .2s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(30,107,255,.2)}
+#home .grid{counter-reset:n}#home a.card{counter-increment:n}
+#home a.card h3::before{content:"0" counter(n);color:var(--blue2);font-weight:800;margin-right:10px}
+nav a{transition:background .2s,color .2s}
+button{transition:transform .15s,filter .15s,box-shadow .2s}
+button:hover{filter:brightness(1.12);box-shadow:0 6px 20px rgba(30,107,255,.35)}
+button:active{transform:scale(.97)}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(77,141,255,.22);outline:none}
+form{background:rgba(15,29,58,.45);border:1px solid var(--ln);border-radius:16px;padding:6px 18px 18px}
+#aform{background:none;border:0;padding:0}
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:24px;border-radius:2px;background:linear-gradient(var(--blue2),var(--blue))}
+#auth{overflow:hidden}
+#auth::before,#auth::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--blue);filter:blur(90px);opacity:.38;animation:drift 9s ease-in-out infinite}
+#auth::before{top:-90px;left:-90px}
+#auth::after{bottom:-100px;right:-80px;background:#123a8f;animation-delay:-4s}
+.acard{position:relative;z-index:1;animation:up .6s ease both,glow 4s ease-in-out 1s infinite}
+.acard.err{animation:shake .4s}
+.alogo{font-weight:800;letter-spacing:.2em;font-size:26px;margin-bottom:2px}
+.alogo b{color:var(--blue2);text-shadow:0 0 18px rgba(77,141,255,.8)}
+.pw{position:relative}.pw input{padding-right:84px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--mu);padding:6px 10px;font-size:13px;box-shadow:none!important;filter:none}
+.busy{pointer-events:none;opacity:.85}
+.busy::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home">UP<b>NEXA</b></a>
+<nav>
+<a href="#home" data-t="home">Início</a><a href="#descobrir" data-t="descobrir">Descobrir</a><a href="#preco" data-t="preco">Precificar</a><a href="#abordagem" data-t="abordagem">Abordagens</a><a href="#clientes" data-t="clientes">Clientes</a><a href="#portfolio" data-t="portfolio">Portfólio</a>
+</nav><button class="sec sm" id="sair" hidden>Sair</button></div></header>
+<main>
+
+<section class="view" id="home">
+<h1>Descubra o que vender, defina o preço e feche clientes.</h1>
+<p class="lead">Cinco ferramentas para quem quer começar a vender serviços. Abra, use e salve tudo no seu próprio aparelho.</p>
+<p class="note" data-note></p>
+<div class="grid">
+<a class="card" href="#descobrir"><h3>Descobrir serviços</h3><p>Marque o que você sabe fazer e veja quais serviços combinam com você.</p></a>
+<a class="card" href="#preco"><h3>Precificador de serviços</h3><p>Calcule o preço mínimo, o recomendado e o premium do seu serviço.</p></a>
+<a class="card" href="#abordagem"><h3>Criador de abordagens</h3><p>Gere mensagens de primeiro contato, follow-up e resposta sobre preço.</p></a>
+<a class="card" href="#clientes"><h3>Gerenciador de clientes</h3><p>Controle contatos, valores e o andamento de cada venda.</p></a>
+<a class="card" href="#portfolio"><h3>Criador de portfólio</h3><p>Monte sua página de apresentação e baixe como arquivo para enviar.</p></a>
+</div>
+</section>
+
+<section class="view" id="descobrir" hidden>
+<h2>Descobrir serviços</h2>
+<p class="lead">Marque o que você faz bem. A lista mostra os serviços que mais combinam com suas habilidades.</p>
+<form id="fd">
+<label>Minhas habilidades</label><div class="chips" id="sk"></div>
+<label>Prefiro trabalhar</label>
+<select name="pref"><option value="t">Tanto faz</option><option value="p">Conversando com pessoas</option><option value="s">Sozinho, com foco</option></select>
+<div class="acts"><button type="submit">Ver serviços para mim</button></div>
+</form>
+<div class="res" id="rd"></div>
+</section>
+
+<section class="view" id="preco" hidden>
+<h2>Precificador de serviços</h2>
+<p class="lead">Informe quanto quer ganhar e quanto tempo o serviço leva. O cálculo considera taxas e margem.</p>
+<form id="fp">
+<div class="row">
+<div><label>Quanto quer ganhar por mês (R$)</label><input name="meta" type="number" step="any" min="0" inputmode="decimal" placeholder="3000"></div>
+<div><label>Horas que pode trabalhar por mês</label><input name="hm" type="number" step="any" min="0" inputmode="decimal" placeholder="80"></div>
+<div><label>Horas que este serviço leva</label><input name="hs" type="number" step="any" min="0" inputmode="decimal" placeholder="4"></div>
+<div><label>Custos extras do serviço (R$)</label><input name="cu" type="number" step="any" min="0" inputmode="decimal" placeholder="0"></div>
+<div><label>Taxas e impostos (%)</label><input name="tx" type="number" step="any" min="0" inputmode="decimal" placeholder="5"></div>
+<div><label>Margem de lucro (%)</label><input name="mg" type="number" step="any" min="0" inputmode="decimal" placeholder="20"></div>
+</div>
+<div class="acts"><button type="submit">Calcular preço</button></div>
+</form>
+<div class="res" id="rp"></div>
+</section>
+
+<section class="view" id="abordagem" hidden>
+<h2>Criador de abordagens</h2>
+<p class="lead">Preencha os dados e receba quatro mensagens prontas para copiar e enviar.</p>
+<form id="fa">
+<div class="row">
+<div><label>Nome do contato</label><input name="cli" placeholder="Marina" required></div>
+<div><label>Negócio ou nicho dele</label><input name="neg" placeholder="Studio Marina Nails" required></div>
+<div><label>Seu nome</label><input name="eu" placeholder="João" required></div>
+<div><label>Serviço que você oferece</label><input name="srv" placeholder="gestão de Instagram" required></div>
+</div>
+<label>Resultado que o cliente quer (opcional)</label><input name="res" placeholder="atrair mais clientes pelo Instagram">
+<label>Algo que você notou no negócio dele (opcional)</label><input name="obs" placeholder="Vi que seu perfil tem ótimas fotos, mas poucos posts por semana.">
+<div class="row">
+<div><label>Canal</label><select name="canal"><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="email">E-mail</option></select></div>
+<div><label>Tom</label><select name="tom"><option value="amigavel">Amigável</option><option value="profissional">Profissional</option><option value="direto">Direto</option></select></div>
+</div>
+<div class="acts"><button type="submit">Gerar mensagens</button></div>
+</form>
+<div id="ra"></div>
+</section>
+
+<section class="view" id="clientes" hidden>
+<h2>Gerenciador de clientes</h2>
+<p class="lead">Cadastre contatos, acompanhe o status e veja quanto está em aberto e quanto já fechou.</p>
+<p class="note" data-note></p>
+<form id="fc">
+<div class="row">
+<div><label>Nome</label><input name="n" required></div>
+<div><label>Contato (telefone, @ ou e-mail)</label><input name="c"></div>
+<div><label>Serviço</label><input name="s"></div>
+<div><label>Valor (R$)</label><input name="v" type="number" step="any" min="0" inputmode="decimal"></div>
+<div><label>Status</label><select name="st" id="cs"></select></div>
+</div>
+<label>Observações</label><textarea name="o" style="min-height:60px"></textarea>
+<div class="acts"><button type="submit" id="cbtn">Adicionar cliente</button><button type="button" class="sec" id="ccan" hidden>Cancelar edição</button></div>
+</form>
+<div class="grid" id="csum" style="margin-top:22px"></div>
+<label>Filtrar por status</label><select id="cfil"></select>
+<div class="res" id="clist"></div>
+<div class="acts"><button class="sec sm" id="cexp">Baixar backup dos clientes</button><button class="sec sm" id="cimp">Restaurar backup</button><input type="file" id="cfile" accept=".json,application/json" hidden></div>
+</section>
+
+<section class="view" id="portfolio" hidden>
+<h2>Criador de portfólio</h2>
+<p class="lead">Preencha os campos. A prévia atualiza na hora e você pode baixar a página pronta.</p>
+<p class="note" data-note></p>
+<form id="fo">
+<div class="row">
+<div><label>Seu nome</label><input name="nome"></div>
+<div><label>O que você faz</label><input name="titulo" placeholder="Social media e designer"></div>
+</div>
+<label>Sobre você</label><textarea name="bio"></textarea>
+<label>Serviços (um por linha)</label><textarea name="servicos"></textarea>
+<label>Trabalhos (um por linha, no formato: Título | descrição)</label><textarea name="projetos" placeholder="Campanha de Natal | Aumentou as vendas da loja em 30%"></textarea>
+<label>Contato</label><input name="contato" placeholder="WhatsApp (11) 90000-0000 | @seuperfil">
+</form>
+<div class="acts"><button id="pdl">Baixar página (HTML)</button><button class="sec" id="pcp">Copiar texto</button></div>
+<div class="pfwrap" id="pv"></div>
+</section>
+
+</main>
+<footer><span data-note></span></footer>
+<div id="toast" role="status"></div>
+<div id="auth" hidden><div class="card acard" style="max-width:380px;width:100%">
+<div class="alogo">UP<b>NEXA</b></div><p class="lead" style="font-size:14px;margin-bottom:14px">Suas ferramentas para vender serviços.</p>
+<h2>Entrar na conta</h2>
+<form id="aform"><p class="lead" style="font-size:14px">Use o mesmo e-mail da compra. A senha pode ser qualquer uma, com no mínimo 6 caracteres.</p>
+<label>E-mail</label><input id="aem" type="email" required autocomplete="email">
+<label>Senha</label><div class="pw"><input id="apw" type="password" minlength="6" required autocomplete="current-password"><button type="button" id="pwt">Mostrar</button></div>
+<div class="acts"><button value="in">Entrar</button><button value="up" class="sec">Criar conta</button></div></form>
+<div id="ablock" hidden><p>Não encontramos uma compra aprovada com este e-mail. Use o mesmo e-mail do pagamento. Se você acabou de pagar, espere um minuto e tente de novo.</p><button class="sec" id="ablk">Sair</button></div>
+<p id="amsg" class="lead" style="margin-top:12px;font-size:14px"></p></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SB_URL='https://warukzjcdjvioyxzkqai.supabase.co',SB_KEY='sb_publishable_RR0KdRGI-s3f4bz28jWwgw_M7Lzwl5e';
+const SB_ON=!SB_URL.startsWith('COLE')&&typeof supabase!=='undefined';
+const sb=SB_ON?supabase.createClient(SB_URL,SB_KEY):null;
+let SESS=null;const tmr={};
+function push(k,v){if(!sb||!SESS)return;clearTimeout(tmr[k]);tmr[k]=setTimeout(()=>sb.from('dados').upsert({user_id:SESS.user.id,chave:k,valor:JSON.stringify(v)}).then(r=>{if(r.error)toast('Não foi possível sincronizar agora. Seus dados continuam salvos neste aparelho.')}),600)}
+const NOTE=SB_ON?'Seus dados ficam salvos na sua conta e acompanham você em qualquer aparelho. Use o backup de clientes como cópia extra.':'Seus dados ficam salvos neste aparelho e neste navegador. Eles podem ser perdidos se você limpar os dados do navegador ou trocar de aparelho.';
+$$('[data-note]').forEach(e=>e.textContent=NOTE);
+const load=(k,d)=>{try{const v=localStorage.getItem('upnexa:'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('upnexa:'+k,JSON.stringify(v))}catch(e){toast('Não foi possível salvar neste navegador. Saia da aba privada e tente de novo.')}push(k,v)};
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}toast('Copiado!')}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function persist(f,k,cb){const el=$(f),d=load(k,{});[...el.elements].forEach(i=>{if(i.name&&d[i.name]!=null)i.value=d[i.name]});el.addEventListener('input',()=>{const o={};[...el.elements].forEach(i=>{if(i.name)o[i.name]=i.value});save(k,o);cb&&cb()})}
+
+/* navegação */
+const TABS=['home','descobrir','preco','abordagem','clientes','portfolio'];
+function route(){let h=location.hash.slice(1);if(!TABS.includes(h))h='home';$$('.view').forEach(v=>v.hidden=v.id!==h);$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===h));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+/* 1. Descobrir serviços */
+const SK=[['escrita','Escrever textos'],['design','Design e criatividade'],['video','Editar vídeos'],['organizacao','Organização'],['vendas','Vender e negociar'],['tech','Tecnologia e internet'],['atendimento','Atender pessoas'],['ensino','Explicar e ensinar'],['numeros','Números e planilhas']];
+const SKN=Object.fromEntries(SK);
+const SV=[
+['Social media para pequenos negócios','Planejar e publicar conteúdo para lojas, salões e restaurantes.',['escrita','design','vendas'],1,'R$ 400 a R$ 1.500 por mês'],
+['Edição de vídeos curtos','Cortes e edição de Reels, TikTok e Shorts para criadores e empresas.',['video','design'],0,'R$ 30 a R$ 150 por vídeo'],
+['Criação de artes e posts','Posts, stories e banners para redes sociais.',['design'],0,'R$ 15 a R$ 60 por arte'],
+['Gestão de tráfego pago','Criar e otimizar anúncios no Instagram e Google.',['numeros','vendas','tech'],1,'R$ 500 a R$ 2.000 por mês'],
+['Copywriting e legendas','Textos de venda, legendas e roteiros.',['escrita','vendas'],0,'R$ 20 a R$ 100 por texto'],
+['Assistente virtual','Organizar agenda, e-mails e tarefas de profissionais autônomos.',['organizacao','atendimento'],1,'R$ 15 a R$ 40 por hora'],
+['Atendimento no WhatsApp','Responder clientes de pequenas empresas em horários combinados.',['atendimento','vendas'],1,'R$ 600 a R$ 1.500 por mês'],
+['Sites e páginas simples','Páginas de apresentação e de vendas para negócios locais.',['tech','design'],0,'R$ 300 a R$ 1.500 por projeto'],
+['Planilhas e controle financeiro','Planilhas de controle para pequenos negócios e pessoas.',['numeros','organizacao'],0,'R$ 80 a R$ 400 por planilha'],
+['Aulas particulares e reforço','Aulas de matérias, idiomas ou habilidades que você domina.',['ensino'],1,'R$ 30 a R$ 80 por aula'],
+['Revisão e digitação de textos','Revisar trabalhos, artigos e documentos.',['escrita','organizacao'],0,'R$ 5 a R$ 15 por página'],
+['Cardápios digitais e catálogos','Montar cardápios e catálogos de produtos para lojas.',['design','tech','organizacao'],0,'R$ 80 a R$ 350 por projeto'],
+['Prospecção e vendas por mensagem','Contatar possíveis clientes de outras empresas por comissão.',['vendas','atendimento'],1,'Comissão por venda fechada'],
+['Transcrição e legendagem','Transformar áudio e vídeo em texto e legendas.',['escrita','video'],0,'R$ 1 a R$ 4 por minuto']
+];
+$('#sk').innerHTML=SK.map(([k,t])=>`<label><input type="checkbox" value="${k}">${t}</label>`).join('');
+(()=>{const d=load('desc',{sk:[],pref:'t'});$$('#sk input').forEach(i=>i.checked=d.sk.includes(i.value));$('#fd').pref.value=d.pref})();
+$('#fd').onsubmit=e=>{e.preventDefault();
+ const sk=$$('#sk input:checked').map(i=>i.value),pref=$('#fd').pref.value;
+ save('desc',{sk,pref});
+ if(!sk.length)return toast('Marque pelo menos uma habilidade.');
+ const r=SV.map(s=>{const m=s[2].filter(t=>sk.includes(t));return{s,m,p:m.length*2+(pref==='p'&&s[3]?1:0)+(pref==='s'&&!s[3]?1:0)}}).filter(x=>x.m.length).sort((a,b)=>b.p-a.p).slice(0,6);
+ $('#rd').innerHTML=r.length?r.map(x=>`<div class="card"><h3>${esc(x.s[0])}</h3><p>${esc(x.s[1])}</p><div>${x.m.map(t=>`<span class="tag">${esc(SKN[t])}</span>`).join('')}</div><p style="margin-top:8px">Faixa de referência: <b style="color:#fff">${esc(x.s[4])}</b></p></div>`).join('')+'<p class="lead">As faixas são referências gerais. Ajuste ao seu mercado e use o Precificador para calcular o seu preço.</p>':'<p class="lead">Nenhum serviço encontrado para essas habilidades.</p>';
+};
+
+/* 2. Precificador */
+persist('#fp','preco');
+$('#fp').onsubmit=e=>{e.preventDefault();
+ const f=$('#fp').elements,g=n=>parseFloat(String(f[n].value).replace(',','.'))||0;
+ const meta=g('meta'),hm=g('hm'),hs=g('hs'),cu=g('cu'),tx=g('tx'),mg=g('mg');
+ if(meta<=0||hm<=0||hs<=0)return toast('Preencha quanto quer ganhar, as horas por mês e as horas do serviço.');
+ if(tx>=90)return toast('Taxas e impostos devem ser menores que 90%.');
+ const vh=meta/hm,custo=hs*vh+cu,min=custo/(1-tx/100),rec=min*(1+mg/100),pre=rec*1.3,liq=rec*(1-tx/100)-cu;
+ $('#rp').innerHTML=`<div class="grid">
+ <div class="card"><p>Mínimo</p><div class="big">${brl(min)}</div><p>Cobre seu tempo, custos e taxas. Não aceite menos.</p></div>
+ <div class="card" style="border-color:var(--blue)"><p>Recomendado</p><div class="big">${brl(rec)}</div><p>Inclui a margem de ${mg}%.</p></div>
+ <div class="card"><p>Premium</p><div class="big">${brl(pre)}</div><p>Para entrega rápida, urgência ou resultado de alto valor.</p></div></div>
+ <div class="card"><p>Seu valor por hora para atingir a meta: <b style="color:#fff">${brl(vh)}</b></p><p>No preço recomendado, sobram <b style="color:#fff">${brl(liq)}</b> após taxas e custos extras (isso já inclui o pagamento das ${hs} h de trabalho).</p></div>`;
+};
+
+/* 3. Abordagens */
+persist('#fa','abord');
+const GR={amigavel:n=>`Oi, ${n}! Tudo bem?`,profissional:n=>`Olá, ${n}, tudo bem?`,direto:n=>`Olá, ${n}.`};
+$('#fa').onsubmit=e=>{e.preventDefault();
+ const f=$('#fa').elements,d={};['cli','neg','eu','srv','res','obs','canal','tom'].forEach(n=>d[n]=f[n].value.trim());
+ const g=GR[d.tom](d.cli),res=d.res||'conseguir mais clientes',op=d.obs||`Conheci o trabalho de ${d.neg} e gostei bastante.`,em=d.canal==='email';
+ const L=[
+ ['Primeiro contato',`Ideia para ${d.neg}`,`${g} Aqui é ${d.eu}. ${op} Trabalho com ${d.srv} e acredito que posso ajudar ${d.neg} a ${res}. Posso te mandar uma ideia rápida, sem compromisso?`],
+ ['Follow-up (2 dias depois)',`Re: Ideia para ${d.neg}`,`${g} Passando para retomar minha mensagem sobre ${d.srv}. Separei uma ideia simples para ajudar ${d.neg} a ${res}. Quer que eu te envie?`],
+ ['Último follow-up (5 dias depois)','Encerrando por aqui',`${d.cli}, não quero ser insistente. Vou encerrar por aqui, mas se fizer sentido conversar sobre ${d.srv} mais para frente, é só me chamar. Sucesso para ${d.neg}!`],
+ ['Quando perguntarem o preço','Re: Valores',`Boa pergunta! O valor depende do que ${d.neg} precisa. Para te passar um número justo, me conta qual é o principal objetivo agora? Com isso eu monto uma proposta de ${d.srv} sob medida.`]
+ ];
+ $('#ra').innerHTML='<div class="res">'+L.map((m,i)=>{const t=em?`Assunto: ${m[1]}\n\n${m[2]}\n\nAbraço,\n${d.eu}`:m[2];return`<div class="card"><div class="sp"><h3>${m[0]}</h3><button class="sm" data-i="${i}">Copiar</button></div><div class="msg">${esc(t)}</div></div>`}).join('')+'</div>';
+ $$('#ra button').forEach(b=>b.onclick=()=>copy(b.closest('.card').querySelector('.msg').textContent));
+};
+
+/* 4. Clientes */
+const ST=['Lead','Em negociação','Fechado','Concluído','Perdido'];
+let CL=load('clientes',[]),ed=null;
+$('#cs').innerHTML=ST.map(s=>`<option>${s}</option>`).join('');
+$('#cfil').innerHTML='<option value="">Todos</option>'+ST.map(s=>`<option>${s}</option>`).join('');
+const sum=a=>a.reduce((t,c)=>t+(+c.v||0),0);
+function rc(){
+ const f=$('#cfil').value,L=CL.filter(c=>!f||c.st===f);
+ $('#csum').innerHTML=`<div class="card"><p>Em aberto (leads e negociações)</p><div class="big">${brl(sum(CL.filter(c=>c.st==='Lead'||c.st==='Em negociação')))}</div></div><div class="card"><p>Fechado e concluído</p><div class="big">${brl(sum(CL.filter(c=>c.st==='Fechado'||c.st==='Concluído')))}</div></div><div class="card"><p>Clientes cadastrados</p><div class="big">${CL.length}</div></div>`;
+ $('#clist').innerHTML=L.length?L.map(c=>`<div class="card" data-id="${c.id}"><div class="sp"><h3>${esc(c.n)}</h3><select class="stsel" style="width:auto">${ST.map(s=>`<option${s===c.st?' selected':''}>${s}</option>`).join('')}</select></div>${c.c?`<p>Contato: ${esc(c.c)}</p>`:''}${c.s?`<p>Serviço: ${esc(c.s)}</p>`:''}${c.v?`<p>Valor: <b style="color:#fff">${brl(+c.v)}</b></p>`:''}${c.o?`<p>${esc(c.o)}</p>`:''}<div class="acts" style="margin-top:8px"><button class="sec sm" data-a="e">Editar</button><button class="del sm" data-a="d">Excluir</button></div></div>`).join(''):'<p class="lead">Nenhum cliente aqui. Preencha o formulário acima para adicionar o primeiro.</p>';
+}
+function endEdit(){ed=null;$('#fc').reset();$('#cbtn').textContent='Adicionar cliente';$('#ccan').hidden=true}
+$('#fc').onsubmit=e=>{e.preventDefault();
+ const f=$('#fc').elements,o={n:f.n.value.trim(),c:f.c.value.trim(),s:f.s.value.trim(),v:f.v.value,st:f.st.value,o:f.o.value.trim()};
+ if(!o.n)return;
+ if(ed){CL=CL.map(c=>c.id===ed?{...o,id:ed}:c);toast('Cliente atualizado.')}else{CL.unshift({...o,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)});toast('Cliente adicionado.')}
+ save('clientes',CL);endEdit();rc();
+};
+$('#ccan').onclick=endEdit;
+$('#cfil').onchange=rc;
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.card').dataset.id,c=CL.find(x=>x.id===id);if(!c)return;
+ if(b.dataset.a==='d'){if(confirm('Excluir "'+c.n+'"?')){CL=CL.filter(x=>x.id!==id);save('clientes',CL);rc()}}
+ else{ed=id;const f=$('#fc').elements;f.n.value=c.n;f.c.value=c.c;f.s.value=c.s;f.v.value=c.v;f.st.value=c.st;f.o.value=c.o;$('#cbtn').textContent='Salvar alterações';$('#ccan').hidden=false;$('#fc').scrollIntoView()}
+});
+$('#clist').addEventListener('change',e=>{if(!e.target.classList.contains('stsel'))return;const id=e.target.closest('.card').dataset.id;CL=CL.map(c=>c.id===id?{...c,st:e.target.value}:c);save('clientes',CL);rc()});
+$('#cexp').onclick=()=>CL.length?dl('upnexa-clientes.json',JSON.stringify(CL),'application/json'):toast('Não há clientes para exportar.');
+$('#cimp').onclick=()=>$('#cfile').click();
+$('#cfile').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;
+ const ok=a.filter(c=>c&&c.n).map(c=>({id:String(c.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),n:String(c.n),c:String(c.c||''),s:String(c.s||''),v:c.v||'',st:ST.includes(c.st)?c.st:'Lead',o:String(c.o||'')}));
+ if(confirm('Substituir os clientes atuais por '+ok.length+' do backup?')){CL=ok;save('clientes',CL);rc();toast('Backup restaurado.')}}catch(x){toast('Arquivo de backup inválido.')}e.target.value=''};r.readAsText(fl)};
+rc();
+
+/* 5. Portfólio */
+const PFCSS='.pf{background:#070d1c;color:#fff;font:16px/1.6 system-ui,sans-serif;padding:28px 22px;border-radius:14px;border:1px solid #1c2c52}.pf h1{font-size:30px;line-height:1.15;margin:0}.pf .t{color:#4d8dff;margin:4px 0 14px;font-weight:600}.pf h2{font-size:18px;margin:22px 0 8px;border-bottom:1px solid #1c2c52;padding-bottom:6px}.pf p{margin:0;white-space:pre-wrap}.pf ul{padding-left:20px;margin:0}.pf .pj{background:#0f1d3a;border:1px solid #1c2c52;border-radius:10px;padding:12px;margin-bottom:8px}.pf .pj b{display:block}.pf .pj span{color:#9db0d3}.pf .ct{margin-top:22px;background:#1e6bff;padding:12px 14px;border-radius:10px;font-weight:600}';
+const st=document.createElement('style');st.textContent=PFCSS;document.head.appendChild(st);
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function pfData(){const f=$('#fo').elements,d={};['nome','titulo','bio','servicos','projetos','contato'].forEach(n=>d[n]=f[n].value.trim());d.sv=lines(d.servicos);d.pj=lines(d.projetos).map(l=>{const p=l.split('|');return[p[0].trim(),p.slice(1).join('|').trim()]});return d}
+function pfHTML(d){return`<div class="pf"><h1>${esc(d.nome)}</h1>${d.titulo?`<div class="t">${esc(d.titulo)}</div>`:''}${d.bio?`<h2>Sobre</h2><p>${esc(d.bio)}</p>`:''}${d.sv.length?`<h2>Serviços</h2><ul>${d.sv.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${d.pj.length?`<h2>Trabalhos</h2>${d.pj.map(p=>`<div class="pj"><b>${esc(p[0])}</b>${p[1]?`<span>${esc(p[1])}</span>`:''}</div>`).join('')}`:''}${d.contato?`<div class="ct">${esc(d.contato)}</div>`:''}</div>`}
+function rpv(){const d=pfData();$('#pv').innerHTML=d.nome?pfHTML(d):'<p class="lead">Digite seu nome para ver a prévia da página.</p>'}
+persist('#fo','portfolio',rpv);rpv();
+$('#pdl').onclick=()=>{const d=pfData();if(!d.nome)return toast('Digite seu nome primeiro.');
+ dl('portfolio-'+d.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.html',`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.nome)}</title><style>body{margin:0;background:#04060c;padding:16px}.w{max-width:680px;margin:auto}${PFCSS}</style></head><body><div class="w">${pfHTML(d)}</div></body></html>`,'text/html')};
+$('#pcp').onclick=()=>{const d=pfData();if(!d.nome)return toast('Digite seu nome primeiro.');
+ copy([d.nome,d.titulo,'',d.bio,'',d.sv.length?'Serviços:\n'+d.sv.map(s=>'- '+s).join('\n'):'',d.pj.length?'\nTrabalhos:\n'+d.pj.map(p=>'- '+p[0]+(p[1]?': '+p[1]:'')).join('\n'):'','',d.contato].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim())};
+/* Conta e sincronização (Supabase) */
+const ov=$('#auth'),amsg=t=>$('#amsg').textContent=t||'';
+const shake=m=>{amsg(m);const c=$('.acard');c.classList.remove('err');void c.offsetWidth;c.classList.add('err')};
+async function gate(session){
+ SESS=session;$('#sair').hidden=!session;
+ if(!session){ov.hidden=false;return}
+ const r=await sb.from('compradores').select('email').limit(1);
+ if(r.error||!r.data.length){ov.hidden=false;$('#aform').hidden=true;$('#ablock').hidden=false;return}
+ const d=await sb.from('dados').select('chave,valor');let ch=false;
+ if(!d.error){const have=new Set();
+  d.data.forEach(x=>{have.add(x.chave);if(localStorage.getItem('upnexa:'+x.chave)!==x.valor){localStorage.setItem('upnexa:'+x.chave,x.valor);ch=true}});
+  Object.keys(localStorage).filter(k=>k.startsWith('upnexa:')).forEach(k=>{const c=k.slice(7);if(!have.has(c)){try{push(c,JSON.parse(localStorage.getItem(k)))}catch(e){}}})}
+ ov.hidden=true;
+ if(ch&&!sessionStorage.getItem('upnexa-r')){sessionStorage.setItem('upnexa-r','1');location.reload()}else sessionStorage.removeItem('upnexa-r');
+}
+async function sair(){Object.keys(localStorage).filter(k=>k.startsWith('upnexa:')).forEach(k=>localStorage.removeItem(k));await sb.auth.signOut();location.reload()}
+if(SB_ON){
+ ov.hidden=false;$('#pwt').onclick=()=>{const i=$('#apw'),h=i.type==='password';i.type=h?'text':'password';$('#pwt').textContent=h?'Ocultar':'Mostrar'};$('#sair').onclick=sair;$('#ablk').onclick=sair;
+ $('#aform').onsubmit=async e=>{e.preventDefault();const up=e.submitter&&e.submitter.value==='up',c={email:$('#aem').value.trim(),password:$('#apw').value};
+  amsg('Aguarde...');const bt=e.submitter;bt&&bt.classList.add('busy');const done=()=>bt&&bt.classList.remove('busy');
+  const r=up?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
+  if(r.error){done();const m=r.error.message||'';return shake(/invalid login/i.test(m)?'E-mail ou senha incorretos.':/already/i.test(m)?'Este e-mail já tem conta. Toque em Entrar.':/password/i.test(m)?'A senha precisa ter no mínimo 6 caracteres.':'Não foi possível continuar. Confira os dados e tente de novo.')}
+  done();if(up&&!r.data.session)return amsg('Conta criada. Confirme pelo e-mail que enviamos e depois toque em Entrar.');
+  amsg('');gate(r.data.session)};
+ sb.auth.getSession().then(r=>gate(r.data.session));
+}
+</script>
+</body>
+</html>
